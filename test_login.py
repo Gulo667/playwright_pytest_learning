@@ -1,0 +1,30 @@
+from playwright.sync_api import expect
+
+def test_successful_login(page):
+        page.goto("https://practicetestautomation.com/practice-test-login/")
+
+        username=page.locator("#username")
+        password=page.locator("#password")
+
+        username.fill("student")
+        password.fill("Password123")
+
+        page.get_by_role("button", name="Submit").click()
+
+        expect(page.locator("h1")).to_have_text("Logged In Successfully")
+        expect(page.get_by_role("link", name="Log out")).to_be_visible()
+        expect(page).to_have_url("https://practicetestautomation.com/logged-in-successfully/")
+
+def test_invalid_password(page):
+        page.goto("https://practicetestautomation.com/practice-test-login/")
+
+        username=page.locator("[name='username']")
+        password=page.locator("#password")
+        submit_button=page.get_by_role("button", name="Submit")
+
+        username.fill("student")
+        password.fill("WrongPassword123")
+        submit_button.click()
+
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#error")).to_have_text("Your password is invalid!")
