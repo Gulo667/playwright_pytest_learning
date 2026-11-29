@@ -28,3 +28,17 @@ def test_invalid_password(page):
 
         expect(page.locator("#error")).to_be_visible()
         expect(page.locator("#error")).to_have_text("Your password is invalid!")
+
+def test_invalid_username(page):
+        page.goto("https://practicetestautomation.com/practice-test-login/")
+
+        username=page.locator("[name='username']")
+        password=page.locator("#password")
+        submit_buttom=page.get_by_role("button", name="Submit")
+
+        username.fill("wrongusername")
+        password.fill("Password123")
+        submit_buttom.click()
+
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#error")).to_have_text("Your username is invalid!")
