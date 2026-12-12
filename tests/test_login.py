@@ -29,15 +29,20 @@ def test_successful_login(page):
                 "wrongusername", 
                 "Password123",
                 "Your username is invalid!"
+        ),
+        (
+                "wrongusername",
+                "WrongPassword123",
+                "Your username is invalid!"
         )
     ]
 )
 
-def test_invalid_password(page, username, password, expected_error):
+def test_invalid_login(page, username, password, expected_error):
         page.goto("https://practicetestautomation.com/practice-test-login/")
 
-        username_input=page.locator("[name='username']")
-        password_input=page.locator("#password")
+        username_input = page.locator("[name='username']")
+        password_input = page.locator("#password")
 
         username_input.fill(username)
         password_input.fill(password)
@@ -48,20 +53,3 @@ def test_invalid_password(page, username, password, expected_error):
         expect(error_message).to_be_visible()
         expect(error_message).to_have_text(expected_error)
 
-
-""" - not needed anymore while prev function executes all the possible tests with the given test data information.
-
-def test_invalid_username(page):
-        page.goto("https://practicetestautomation.com/practice-test-login/")
-
-        username=page.locator("[name='username']")
-        password=page.locator("#password")
-        submit_button=page.get_by_role("button", name="Submit")
-
-        username.fill("wrongusername")
-        password.fill("Password123")
-        submit_button.click()
-
-        expect(page.locator("#error")).to_be_visible()
-        expect(page.locator("#error")).to_have_text("Your username is invalid!")
-"""
