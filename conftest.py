@@ -11,3 +11,4 @@ def page():
             yield page
         finally:
             browser.close()
+
