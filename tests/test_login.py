@@ -1,20 +1,17 @@
 import pytest
 from playwright.sync_api import expect
+from pages.login_page import LoginPage
+
 
 def test_successful_login(page):
-        page.goto("https://practicetestautomation.com/practice-test-login/")
+        login_page = LoginPage(page)
+        login_page.open_login()
 
-        username=page.locator("#username")
-        password=page.locator("#password")
+        login_page.login("student", "Password123")
 
-        username.fill("student")
-        password.fill("Password123")
-
-        page.get_by_role("button", name="Submit").click()
-
-        expect(page.locator("h1")).to_have_text("Logged In Successfully")
-        expect(page.get_by_role("link", name="Log out")).to_be_visible()
-        expect(page).to_have_url("https://practicetestautomation.com/logged-in-successfully/")
+        expect(login_page.successful_message).to_have_text("Logged In Successfully")
+        expect(login_page.logout_link).to_be_visible()
+        expect(page).to_have_url(login_page.login_url)
 
 
 @pytest.mark.parametrize(
@@ -39,17 +36,11 @@ def test_successful_login(page):
 )
 
 def test_invalid_login(page, username, password, expected_error):
-        page.goto("https://practicetestautomation.com/practice-test-login/")
+        login_page = LoginPage(page)
+        login_page.open_login()
 
-        username_input = page.locator("[name='username']")
-        password_input = page.locator("#password")
+        login_page.login(username, password)
 
-        username_input.fill(username)
-        password_input.fill(password)
-        page.get_by_role("button", name="Submit").click()
-
-        error_message=page.locator("#error")
-
-        expect(error_message).to_be_visible()
-        expect(error_message).to_have_text(expected_error)
+        expect(login_page.error_message).to_be_visible()
+        expect(login_page.error_message).to_have_text(expected_error)
 
